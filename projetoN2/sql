@@ -1,0 +1,57 @@
+CREATE DATABASE biblioteca;
+USE biblioteca;
+
+CREATE TABLE leitor (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(120) NOT NULL,
+  cpf VARCHAR(14) UNIQUE NOT NULL,
+  email VARCHAR(120),
+  telefone VARCHAR(20)
+);
+
+CREATE TABLE funcionario (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(120) NOT NULL,
+  cpf VARCHAR(14) UNIQUE NOT NULL,
+  matricula VARCHAR(20) UNIQUE NOT NULL,
+  cargo VARCHAR(60)
+);
+
+CREATE TABLE obra (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  titulo VARCHAR(150) NOT NULL,
+  autor VARCHAR(120),
+  isbn VARCHAR(20),
+  ano INT
+);
+
+CREATE TABLE copia (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  obra_id INT NOT NULL,
+  codigo VARCHAR(30) UNIQUE NOT NULL,
+  disponivel BOOLEAN DEFAULT TRUE,
+  FOREIGN KEY (obra_id) REFERENCES obra(id)
+);
+
+CREATE TABLE emprestimo (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  leitor_id INT NOT NULL,
+  copia_id INT NOT NULL,
+  funcionario_id INT NOT NULL,
+  data_emprestimo DATE NOT NULL,
+  data_prevista DATE NOT NULL,
+  data_devolucao DATE,
+  FOREIGN KEY (leitor_id) REFERENCES leitor(id),
+  FOREIGN KEY (copia_id) REFERENCES copia(id),
+  FOREIGN KEY (funcionario_id) REFERENCES funcionario(id)
+);
+
+CREATE TABLE reserva (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  leitor_id INT NOT NULL,
+  obra_id INT NOT NULL,
+  data_reserva DATE NOT NULL,
+  ativa BOOLEAN DEFAULT TRUE,
+  FOREIGN KEY (leitor_id) REFERENCES leitor(id),
+  FOREIGN KEY (obra_id) REFERENCES obra(id)
+);
